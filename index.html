@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Multibuild Constructions — licensed builders working Sydney-wide. Roofing, carpentry, fascia and gutter, and extensions. Request a quote.">
+  <title>Multi Build Constructions · Building across Sydney</title>
+  <style>
+    :root {
+      --ink: #161412;
+      --charcoal: #2a2622;
+      --steel: #5a534c;
+      --line: #e6dfd4;
+      --paper: #f7f3ec;
+      --cream: #efe8dc;
+      --timber: #b07038;
+      --timber-deep: #8a5428;
+      --gold: #d9a45a;
+      --white: #fffcf7;
+      --ok: #2f6a46;
+      --ok-bg: #e7f3eb;
+      --warn-bg: #f4efe4;
+      --shadow: 0 16px 40px rgba(22, 20, 18, .14);
+      --radius: 18px;
+      --header-h: 64px;
+      --sticky-h: 72px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+      padding-bottom: calc(var(--sticky-h) + env(safe-area-inset-bottom, 0px));
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--timber-deep); }
+    .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+    .eyebrow {
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--timber);
+    }
+    h1, h2, h3 { letter-spacing: -.03em; line-height: 1.15; }
+    h1 { font-size: clamp(2.4rem, 8vw, 4.4rem); }
+    h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: .35rem 0 1rem; }
+    p.lead { font-size: 1.08rem; color: var(--steel); max-width: 40rem; }
+
+    header.top {
+      position: sticky; top: 0; z-index: 40;
+      height: var(--header-h);
+      display: flex; align-items: center;
+      background: rgba(247, 243, 236, .92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(22,20,18,.08);
+    }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+    .mark {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--ink); color: var(--gold);
+      display: grid; place-items: center;
+    }
+    .brand strong { display: block; font-size: .92rem; letter-spacing: .04em; }
+    .brand span { display: block; font-size: .68rem; color: var(--steel); letter-spacing: .12em; text-transform: uppercase; }
+    nav.desk { display: none; gap: 18px; }
+    nav.desk a { text-decoration: none; color: var(--charcoal); font-size: .92rem; font-weight: 600; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 0; cursor: pointer; text-decoration: none;
+      background: var(--timber); color: var(--white);
+      padding: .85rem 1.15rem; border-radius: 999px;
+      font-weight: 700; font-size: .95rem;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .btn:hover { background: var(--timber-deep); transform: translateY(-1px); }
+    .btn.ghost { background: transparent; color: var(--white); border: 1px solid rgba(255,252,247,.5); }
+    .btn.ghost.dark { color: var(--ink); border-color: var(--line); }
+    .btn.full { width: 100%; }
+    .header-cta { display: none; padding: .55rem .95rem; font-size: .85rem; }
+
+    .hero {
+      position: relative; min-height: calc(100svh - var(--header-h) - var(--sticky-h) - 96px);
+      display: grid; align-items: end;
+      color: var(--white); overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, #3a332c 0%, transparent 40%),
+        linear-gradient(180deg, #2b2621 0%, #151310 100%);
+    }
+    .hero-fallback {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        linear-gradient(180deg, rgba(20,16,12,.2), rgba(12,10,8,.78)),
+        repeating-linear-gradient(135deg, rgba(217,164,90,.06) 0 2px, transparent 2px 18px);
+    }
+    .hero-fallback svg { position: absolute; inset: auto 0 0; width: 100%; height: 46%; opacity: .35; }
+    .hero-photo {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center 40%;
+      display: none; z-index: 1;
+    }
+    .hero.has-photo .hero-photo { display: block; }
+    .hero.has-photo .hero-fallback { opacity: 0; }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(180deg, rgba(16,13,10,.12) 0%, rgba(16,13,10,.18) 42%, rgba(16,13,10,.78) 100%);
+      pointer-events: none;
+    }
+    .hero-copy { position: relative; z-index: 2; padding: 3rem 0 4.5rem; }
+    .hero .eyebrow { color: var(--gold); }
+    .hero h1 { margin: .4rem 0 .8rem; max-width: 12ch; }
+    .hero p { max-width: 34rem; color: rgba(255,252,247,.88); font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.4rem; }
+    .sample-tag[hidden] { display: none; }
+    .sample-tag {
+      display: inline-block; margin-top: 1rem;
+      font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
+      color: rgba(255,252,247,.7);
+    }
+    .trust {
+      background: var(--ink); color: var(--cream);
+      padding: 1rem 0;
+    }
+    .trust ul {
+      list-style: none; display: grid; gap: 10px;
+      grid-template-columns: 1fr 1fr;
+    }
+    .trust li { font-size: .86rem; }
+    .trust strong { display: block; color: var(--gold); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; }
+
+    section { padding: 4rem 0; }
+    .card-grid { display: grid; gap: 14px; margin-top: 1.4rem; }
+    .card {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 1.15rem 1.15rem 1.25rem;
+      box-shadow: 0 1px 0 rgba(22,20,18,.04);
+    }
+    .card .icon {
+      width: 46px; height: 46px; border-radius: 12px;
+      background: var(--cream); color: var(--timber-deep);
+      display: grid; place-items: center; margin-bottom: .8rem;
+    }
+    .card h3 { font-size: 1.12rem; margin-bottom: .3rem; }
+    .card p { color: var(--steel); font-size: .95rem; }
+    .photo-card { padding: 0; overflow: hidden; position: relative; min-height: 220px;
+      background: linear-gradient(145deg, #d7c4a8, #8c6a45 55%, #3d342c); }
+    .photo-card img { width: 100%; height: 100%; object-fit: cover; min-height: 220px; display: none; }
+    .photo-card.has-photo img { display: block; }
+    .photo-card .caption {
+      position: absolute; left: 12px; bottom: 12px;
+      background: rgba(16,13,10,.78); color: var(--white);
+      font-size: .72rem; letter-spacing: .06em; text-transform: uppercase;
+      padding: .35rem .55rem; border-radius: 999px;
+    }
+    .photo-card .ph { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255,252,247,.8); font-weight: 700; }
+
+    .slider-block { display: grid; gap: 1rem; }
+    .ba {
+      position: relative; height: 320px; border-radius: 22px; overflow: hidden;
+      user-select: none; touch-action: none; background: #cfc4b4;
+      container-type: inline-size;
+    }
+    .ba .layer { position: absolute; inset: 0; }
+    .ba .after, .ba .before { background-size: cover; background-position: center; }
+    .ba .after {
+      background-image: linear-gradient(160deg, #d9d2c8, #9aa3a0 40%, #6f7c78);
+    }
+    .ba .before {
+      background-image: linear-gradient(160deg, #c4b19a, #8a6a4a 50%, #4a3b30);
+      width: 52%; overflow: hidden; border-right: 3px solid #fff;
+    }
+    .ba.has-photos .after img, .ba.has-photos .before img {
+      position: absolute; top: 0; left: 0; height: 100%; object-fit: cover;
+      object-position: left center; display: block; max-width: none;
+    }
+    .ba.has-photos .after img { width: 100%; }
+    .ba.has-photos .before img { width: 100cqi; }
+    .ba img { display: none; width: 100%; height: 100%; object-fit: cover; }
+    .ba .label {
+      position: absolute; top: 14px; z-index: 2;
+      background: rgba(16,13,10,.78); color: #fff;
+      font-size: .7rem; letter-spacing: .08em; text-transform: uppercase;
+      padding: .3rem .55rem; border-radius: 999px;
+    }
+    .ba .label.l-before { left: 12px; }
+    .ba .label.l-after { right: 12px; }
+    .ba input[type=range] {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      margin: 0; opacity: 0; cursor: ew-resize; z-index: 3;
+    }
+    .ba .handle {
+      position: absolute; top: 0; bottom: 0; width: 3px; background: #fff;
+      left: 52%; z-index: 2; pointer-events: none;
+    }
+    .ba .handle::after {
+      content: "↔"; position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 38px; height: 38px; border-radius: 50%;
+      background: #fff; color: var(--ink);
+      display: grid; place-items: center; font-weight: 800;
+      box-shadow: var(--shadow);
+    }
+    .note { font-size: .9rem; color: var(--steel); }
+
+    .wizard {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: 24px; padding: 1.2rem; box-shadow: var(--shadow);
+    }
+    .steps { display: flex; gap: 6px; margin-bottom: 1.1rem; }
+    .steps span {
+      flex: 1; height: 6px; border-radius: 99px; background: var(--cream);
+    }
+    .steps span.on { background: var(--timber); }
+    .choices { display: grid; gap: 8px; }
+    .choice {
+      text-align: left; border: 1px solid var(--line); background: var(--paper);
+      border-radius: 14px; padding: .9rem 1rem; font-weight: 650; cursor: pointer;
+      font-size: 1rem; color: var(--ink);
+    }
+    .choice.picked, .choice:hover { border-color: var(--timber); background: #f3e7d6; }
+    label.field { display: block; margin: .7rem 0; font-weight: 650; font-size: .9rem; }
+    label.field input, label.field textarea, label.field select {
+      width: 100%; margin-top: .35rem; border: 1px solid var(--line);
+      border-radius: 12px; padding: .8rem .9rem; font: inherit; background: var(--paper);
+    }
+    .summary { background: var(--cream); border-radius: 14px; padding: 1rem; margin: 1rem 0; }
+    .summary dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--steel); margin-top: .5rem; }
+    .summary dd { font-weight: 700; }
+    .wiz-nav { display: flex; gap: 8px; margin-top: 1rem; }
+
+    .cover-box { display: grid; gap: 10px; }
+    .cover-box form { display: flex; gap: 8px; }
+    .cover-box input {
+      flex: 1; border: 1px solid var(--line); border-radius: 12px;
+      padding: .85rem 1rem; font: inherit; background: var(--white);
+    }
+    .result { border-radius: 14px; padding: 1rem; display: none; }
+    .result.show { display: block; }
+    .result.yes { background: var(--ok-bg); color: var(--ok); }
+    .result.maybe { background: var(--warn-bg); color: var(--charcoal); }
+    .result.no { background: #f8e8e4; color: #6b2c22; }
+
+    .faq details {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: 14px; padding: .2rem 1rem; margin-bottom: 8px;
+    }
+    .faq summary { cursor: pointer; font-weight: 700; padding: .9rem 0; list-style: none; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; float: right; color: var(--timber); }
+    .faq details[open] summary::after { content: "–"; }
+    .faq details p { color: var(--steel); padding: 0 0 1rem; }
+
+    .contact-grid { display: grid; gap: 12px; }
+    .contact-grid a.card { text-decoration: none; color: inherit; }
+    .fine { font-size: .82rem; color: var(--steel); margin-top: 1rem; }
+    footer {
+      background: var(--ink); color: #d8d0c6; padding: 2.2rem 0 3rem; font-size: .88rem;
+    }
+    footer a { color: var(--gold); }
+    footer .brand { margin-bottom: 1rem; color: var(--white); }
+    footer ul { list-style: none; display: grid; gap: 4px; }
+
+    .sticky-cta {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: rgba(22,20,18,.94); color: var(--white);
+      padding: .7rem 16px calc(.7rem + env(safe-area-inset-bottom, 0px));
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      border-top: 1px solid rgba(217,164,90,.3);
+    }
+    .sticky-cta p { font-size: .8rem; color: #d8d0c6; }
+    .sticky-cta strong { display: block; color: #fff; font-size: .95rem; }
+    .reveal { opacity: 0; transform: translateY(16px); animation: rise .7s ease forwards; }
+    .reveal:nth-child(2) { animation-delay: .08s; }
+    .reveal:nth-child(3) { animation-delay: .16s; }
+    .reveal:nth-child(4) { animation-delay: .24s; }
+    .reveal:nth-child(5) { animation-delay: .32s; }
+    .reveal:nth-child(6) { animation-delay: .4s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    @media (min-width: 720px) {
+      nav.desk, .header-cta { display: flex; }
+      .card-grid, .trust ul, .contact-grid { grid-template-columns: repeat(3, 1fr); }
+      .split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; align-items: start; }
+      .ba { height: 420px; }
+      .photo-span { grid-column: span 2; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#top">
+        <span class="mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 20V10L12 4l9 6v10H3z" stroke="currentColor" stroke-width="1.8"/><path d="M9 20v-7h6v7" stroke="currentColor" stroke-width="1.8"/></svg>
+        </span>
+        <span><strong>MULTI BUILD</strong><span>Constructions</span></span>
+      </a>
+      <nav class="desk" aria-label="Page">
+        <a href="#services">Services</a>
+        <a href="#plan">Plan a project</a>
+        <a href="#cover">Coverage</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn header-cta" href="#plan">Get a quote</a>
+    </div>
+  </header>
+
+  <section class="hero has-photo" id="top" data-photo="images/hero-web.jpg">
+    <div class="hero-fallback" aria-hidden="true">
+      <svg viewBox="0 0 800 240" preserveAspectRatio="none">
+        <path fill="#1b1814" d="M0 240V130l60-40 50 20 80-70 70 50 90-80 70 40 110-55 90 70 80-30 100 50v105z"/>
+      </svg>
+    </div>
+    <img class="hero-photo" src="images/hero-web.jpg" alt="Sample visual (AI-generated), not a Multi Build project" onerror="this.parentElement.classList.remove('has-photo'); this.remove()">
+    <div class="wrap hero-copy">
+      <p class="eyebrow">Georges Hall · Sydney-wide</p>
+      <h1>Building across Sydney</h1>
+      <p>Roof construction, carpentry and framing, metal and tile roofing, fascia and gutter, and extensions. Quality materials, high standards, delivered on time.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#plan">Plan your project</a>
+        <a class="btn ghost" href="tel:+61420375364">Call 0420 375 364</a>
+      </div>
+      <p class="sample-tag" data-hero-tag>Sample visual (AI-generated), not a Multi Build project</p>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="wrap">
+      <ul>
+        <li><strong>Licensed</strong> NSW contractor licence 365978C</li>
+        <li><strong>ABN</strong> 32 167 926 776</li>
+        <li><strong>Experience</strong> More than 25 years in roofing and carpentry</li>
+        <li><strong>Coverage</strong> Based in Georges Hall, working Sydney-wide</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <p class="eyebrow">What we do</p>
+      <h2>Building, roofing and finishing work</h2>
+      <p class="lead">The services below come from Multi Build Constructions’ own site and listing. Domestic, industrial and commercial work is welcomed.</p>
+      <div class="card-grid">
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 14l9-9 9 9M5 12v8h14v-8"/></svg></div>
+          <h3>Roof construction</h3>
+          <p>New roofs and roof construction, built to a high standard and finished on time.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V8l8-4 8 4v12M8 20v-6h8v6"/></svg></div>
+          <h3>Carpentry and framing</h3>
+          <p>Structural framing and carpentry for new work, alterations and repairs.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 16l9-8 9 8M3 20h18"/></svg></div>
+          <h3>Metal roofing</h3>
+          <p>Metal roof supply and install, using quality materials.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18l4-6 4 4 4-8 4 10H4z"/></svg></div>
+          <h3>Tile roofing</h3>
+          <p>Tile roofing for new builds, replacements and repairs.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h18M5 8v10h14V8M3 18h18"/></svg></div>
+          <h3>Fascia and gutter</h3>
+          <p>Fascia and gutter work, finished to last and keep water where it belongs.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10h7v10M11 14h9v6H11M13 10l4-4 4 4"/></svg></div>
+          <h3>Extensions and additions</h3>
+          <p>Extensions and second additions for homes and commercial spaces.</p>
+        </article>
+        <article class="card photo-card photo-span reveal has-photo" data-photo="images/reno-web.jpg" id="reno-card">
+          <div class="ph">Sample visual (AI-generated), not a Multi Build project</div>
+          <img src="images/reno-web.jpg" alt="Sample visual (AI-generated), not a Multi Build project" onerror="this.parentElement.classList.remove('has-photo')">
+          <span class="caption">Sample visual (AI-generated), not a Multi Build project</span>
+        </article>
+        <article class="card photo-card reveal has-photo" data-photo="images/extension-web.jpg" id="extension-card">
+          <div class="ph">Sample extension</div>
+          <img src="images/extension-web.jpg" alt="Sample visual (AI-generated), not a Multi Build project" onerror="this.parentElement.classList.remove('has-photo')">
+          <span class="caption">Sample visual (AI-generated), not a Multi Build project</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="sample">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Sample project</p>
+        <h2>A before-and-after look</h2>
+        <p class="lead">Drag the slider to compare. These frames show a sample kitchen pair, labelled so they are not mistaken for a finished Multi Build job.</p>
+        <p class="note" style="margin-top:1rem">Want to talk through a similar job? Use the project planner and we’ll come back to you with a quote.</p>
+      </div>
+      <div class="slider-block">
+        <div class="ba has-photos" id="ba" aria-label="Sample before and after slider">
+          <div class="layer after" id="ba-after">
+            <img data-slot="after" src="images/after-web.jpg" alt="Sample visual (AI-generated), not a Multi Build project">
+          </div>
+          <div class="layer before" id="ba-before">
+            <img data-slot="before" src="images/before-web.jpg" alt="Sample visual (AI-generated), not a Multi Build project">
+          </div>
+          <span class="label l-before">Sample before</span>
+          <span class="label l-after">Sample after</span>
+          <div class="handle" id="ba-handle"></div>
+          <input type="range" min="0" max="100" value="52" aria-label="Reveal sample after photo">
+        </div>
+        <p class="note">Sample project only. Sample visual (AI-generated), not a Multi Build project.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="plan" style="background:var(--cream)">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Plan your project</p>
+        <h2>Get a quote started in a minute</h2>
+        <p class="lead">Tell us the type of work, a rough size and your suburb. This does not give a price. It opens an email to sales@multibuildconstructions.com.au so the team can get back to you with a quote.</p>
+        <ul class="note" style="margin:1.2rem 0 0 1.1rem">
+          <li>No instant prices and no obligation</li>
+          <li>Free estimates are offered</li>
+          <li>You can also call 0420 375 364</li>
+        </ul>
+        <div class="card photo-card has-photo" data-photo="images/crew-web.jpg" style="margin-top:1.4rem;min-height:200px">
+          <div class="ph">Sample visual (AI-generated), not a Multi Build project</div>
+          <img src="images/crew-web.jpg" alt="Sample visual (AI-generated), not a Multi Build project" onerror="this.parentElement.classList.remove('has-photo')">
+          <span class="caption">Sample visual (AI-generated), not a Multi Build project</span>
+        </div>
+      </div>
+      <form class="wizard" id="wizard" novalidate>
+        <div class="steps" aria-hidden="true">
+          <span class="on"></span><span></span><span></span><span></span>
+        </div>
+        <div class="step" data-step="0">
+          <h3>What are you planning?</h3>
+          <p class="note" style="margin:.3rem 0 1rem">Pick the closest match.</p>
+          <div class="choices" id="types"></div>
+        </div>
+        <div class="step" data-step="1" hidden>
+          <h3>How big is the job?</h3>
+          <p class="note" style="margin:.3rem 0 1rem">A rough feel is enough. This is not used to invent a price.</p>
+          <div class="choices" id="sizes"></div>
+        </div>
+        <div class="step" data-step="2" hidden>
+          <h3>Where and how do we reach you?</h3>
+          <label class="field">Suburb
+            <input name="suburb" autocomplete="address-level2" placeholder="e.g. Parramatta" required>
+          </label>
+          <label class="field">Your name
+            <input name="name" autocomplete="name" placeholder="Your name">
+          </label>
+          <label class="field">Phone
+            <input name="phone" type="tel" autocomplete="tel" placeholder="04…">
+          </label>
+          <label class="field">Email
+            <input name="email" type="email" autocomplete="email" placeholder="you@example.com">
+          </label>
+          <label class="field">Anything we should know?
+            <textarea name="notes" rows="3" placeholder="Timing, access, existing roof type…"></textarea>
+          </label>
+        </div>
+        <div class="step" data-step="3" hidden>
+          <h3>Ready to send</h3>
+          <p class="note">We’ll open your email app with this enquiry filled in. Multi Build will get back to you with a quote — no price is given here.</p>
+          <dl class="summary" id="summary"></dl>
+        </div>
+        <div class="wiz-nav">
+          <button type="button" class="btn ghost dark" id="backBtn" hidden>Back</button>
+          <button type="button" class="btn full" id="nextBtn">Continue</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="cover">
+    <div class="wrap" style="max-width:720px">
+      <p class="eyebrow">Coverage</p>
+      <h2>Do you cover my suburb?</h2>
+      <p class="lead">Multi Build works Sydney-wide. Type a suburb and we’ll confirm it on the spot.</p>
+      <div class="cover-box" style="margin-top:1.2rem">
+        <form id="coverForm">
+          <input id="suburbIn" name="q" placeholder="Type a Sydney suburb" aria-label="Suburb name" autocomplete="address-level2">
+          <button class="btn" type="submit">Check</button>
+        </form>
+        <div class="result" id="coverOut" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq" style="background:var(--cream)">
+    <div class="wrap" style="max-width:760px">
+      <p class="eyebrow">Questions</p>
+      <h2>Quick answers</h2>
+      <details>
+        <summary>Do you work outside Georges Hall?</summary>
+        <p>Yes. The business is based in Georges Hall and works Sydney-wide. Use the suburb checker above, or send a quote enquiry and the team will confirm.</p>
+      </details>
+      <details>
+        <summary>How do I get a quote?</summary>
+        <p>Use the project planner, email sales@multibuildconstructions.com.au, or call 0420 375 364. There are no prices on this page. The team will get back to you with a quote. Free estimates are offered.</p>
+      </details>
+      <details>
+        <summary>What work do you take on?</summary>
+        <p>Roof construction, carpentry and framing, metal roofing, tile roofing, fascia and gutter, and extensions or second additions, for domestic, industrial and commercial work.</p>
+      </details>
+      <details>
+        <summary>Are you a licensed builder?</summary>
+        <p>Yes. Multibuild Constructions Pty Ltd holds NSW contractor licence 365978C (Builder). You can check a NSW licence on the official Verify licence service. ABN 32 167 926 776.</p>
+      </details>
+      <details>
+        <summary>Are the photos on this page real jobs?</summary>
+        <p>No. Every picture is labelled “Sample visual (AI-generated), not a Multi Build project.” They are not photographs of completed Multi Build jobs.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <p class="eyebrow">Get in touch</p>
+      <h2>Start the conversation</h2>
+      <div class="contact-grid">
+        <a class="card" href="tel:+61420375364">
+          <h3>Call</h3>
+          <p>0420 375 364</p>
+        </a>
+        <a class="card" href="mailto:sales@multibuildconstructions.com.au">
+          <h3>Email</h3>
+          <p>sales@multibuildconstructions.com.au</p>
+        </a>
+        <a class="card" href="https://www.multibuildconstructions.com.au/" rel="noopener">
+          <h3>Official website</h3>
+          <p>multibuildconstructions.com.au</p>
+        </a>
+      </div>
+      <p class="fine">This page is a short promotional preview for Multibuild Constructions Pty Ltd, prepared so you can share it on a phone. It does not replace the official website.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 20V10L12 4l9 6v10H3z" stroke="currentColor" stroke-width="1.8"/><path d="M9 20v-7h6v7" stroke="currentColor" stroke-width="1.8"/></svg>
+        </span>
+        <span><strong>MULTI BUILD</strong><span>Constructions</span></span>
+      </div>
+      <ul>
+        <li>Multibuild Constructions Pty Ltd</li>
+        <li>ABN 32 167 926 776</li>
+        <li>NSW contractor licence 365978C</li>
+        <li>Georges Hall NSW 2198 · Sydney-wide</li>
+        <li><a href="mailto:sales@multibuildconstructions.com.au">sales@multibuildconstructions.com.au</a> · <a href="tel:+61420375364">0420 375 364</a></li>
+        <li><a href="https://www.multibuildconstructions.com.au/">Official website</a> · <a href="https://verify.licence.nsw.gov.au/home/trades">Verify a NSW licence</a> · <a href="https://abr.business.gov.au/ABN/View?abn=32167926776">ABN Lookup</a></li>
+      </ul>
+      <p class="fine" style="color:#9c948a">Every image is a sample visual (AI-generated) and is not a Multi Build project. Quote requests are sent by email; no prices are generated on this page.</p>
+    </div>
+  </footer>
+
+  <div class="sticky-cta">
+    <p><strong>Ready for a quote?</strong> We’ll get back to you.</p>
+    <a class="btn" href="#plan">Get a quote</a>
+  </div>
+
+  <script>
+    (function () {
+      const TYPES = [
+        "Roof construction",
+        "Metal roofing",
+        "Tile roofing",
+        "Fascia and gutter",
+        "Carpentry and framing",
+        "Extension or addition",
+        "Other / not sure"
+      ];
+      const SIZES = [
+        "Small — a repair or a single area",
+        "Medium — a whole roof, room or similar",
+        "Large — a multi-room job or full extension"
+      ];
+      const SUBURBS = ["abbotsbury","abbotsford","acacia gardens","agnes banks","alexandria","allambie heights","allawah","annandale","annangrove","ashbury","ashcroft","ashfield","asquith","auburn","austral","avalon beach","badgerys creek","balgowlah","balgowlah heights","balmain","balmain east","bangor","banksia","banksmeadow","bankstown","barangaroo","bass hill","baulkham hills","bayview","beacon hill","beaconsfield","beecroft","bella vista","bellevue hill","belmore","belrose","berowra","berowra heights","berowra waters","beverly hills","bexley","bexley north","bidwill","bilgola beach","bilgola plateau","birchgrove","blackett","blacktown","blakehurst","bligh park","bondi","bondi beach","bondi junction","bonnet bay","bonnyrigg","bonnyrigg heights","bossley park","botany","box hill","breakfast point","brighton-le-sands","bringelly","bronte","brooklyn","bundeena","burraneer","burwood","burwood heights","busby","cabarita","cabramatta","cabramatta west","cambridge gardens","cambridge park","camellia","cammeray","campbelltown","camperdown","campsie","canada bay","canley heights","canley vale","canterbury","caringbah","caringbah south","carlingford","carlton","carramar","carss park","casula","castle cove","castlecrag","castle hill","castlereagh","catherine field","chatswood","chatswood west","cheltenham","cherrybrook","chester hill","chifley","chippendale","chipping norton","chullora","claremont meadows","clareville","claymore","clemton park","clovelly","clyde","colebee","como","concord","concord west","connells point","constitution hill","coogee","cottage point","cranebrook","cremorne","cremorne point","cromer","crows nest","croydon","croydon park","curl curl","daceyville","darling point","darlinghurst","darlington","davidson","dee why","denham court","denistone","denistone east","denistone west","dharruk","dobroyd point","dolans bay","dolls point","doonside","double bay","dover heights","drummoyne","duffys forest","dulwich hill","dundas","dundas valley","dural","eagle vale","earlwood","east hills","east killara","east lindfield","east ryde","eastwood","edgecliff","edensor park","elanora heights","elizabeth bay","emerton","emu heights","emu plains","enfield","engadine","ermington","erskine park","erskineville","eveleigh","fairfield","fairfield east","fairfield heights","fairfield west","five dock","forest lodge","forestville","freshwater","georges hall","girraween","gladesville","glebe","glendenning","glenhaven","glenmore park","glenwood","glenfield","gordon","granville","grays point","greenacre","greendale","greenfield park","green valley","greystanes","guildford","guildford west","gymea","gymea bay","haberfield","hammondville","harrington park","harris park","hassall grove","haymarket","heathcote","hebersham","hinchinbrook","homebush","homebush west","horningsea park","hornsby","hornsby heights","horsley park","hoxton park","hunters hill","hurlstone park","hurstville","hurstville grove","illawong","ingleburn","jannali","jordan springs","kareela","kellyville","kellyville ridge","kemps creek","kensington","kenthurst","kentlyn","killara","killarney heights","kingsford","kingsgrove","kings langley","kings park","kirrawee","kirribilli","kogarah","kogarah bay","kurnell","kurraba point","la perouse","lakemba","lane cove","lane cove north","lane cove west","lansvale","lavender bay","leichhardt","lidcombe","lilyfield","lindfield","little bay","liverpool","lurnea","macquarie fields","macquarie links","macquarie park","malabar","manly","manly vale","maroubra","marrickville","marsden park","marsfield","mascot","matraville","meadowbank","melrose park","menai","merrylands","merrylands west","middle cove","miller","millers point","minchinbury","mona vale","moorebank","mortdale","mortlake","mosman","mount annan","mount colah","mount druitt","mount ku-ring-gai","mount lewis","mount pritchard","mount vernon","mulgoa","narellan","narellan vale","naremburn","narrabeen","narraweena","narwee","neutral bay","newington","newport","newtown","north bondi","north epping","north manly","north narrabeen","north parramatta","north rocks","north ryde","north st marys","north sydney","northbridge","northmead","northwood","oakhurst","oatlands","oatley","old guildford","old toongabbie","orchard hills","paddington","padstow","padstow heights","pagewood","palm beach","panania","parklea","parramatta","pembulwuy","pendle hill","pennant hills","penrith","penshurst","petersham","phillip bay","picnic point","pitt town","plumpton","point piper","potts hill","potts point","prairiewood","prospect","punchbowl","putney","pymble","pyrmont","randwick","redfern","regents park","revesby","revesby heights","rhodes","richmond","riverwood","rockdale","roselands","rose bay","rosebery","rosehill","roseville","roseville chase","rozelle","rouse hill","rushcutters bay","rydalmere","ryde","sadleir","sans souci","schofields","sefton","seven hills","shalvey","silverdale","silverwater","smithfield","south coogee","south granville","south hurstville","south penrith","south turramurra","st andrews","st clair","st helens park","st ives","st leonards","st marys","st peters","stanhope gardens","stanmore","strathfield","strathfield south","summer hill","surry hills","sutherland","sydenham","sydney","sydney olympic park","sylvania","sylvania waters","tamarama","telopea","tempe","tennyson point","terry hills","the ponds","the rocks","thornleigh","toongabbie","tregear","turramurra","turrella","ultimo","varroville","villawood","vineyard","voyager point","wahroonga","waitara","wareemba","warrawee","warriewood","waterloo","wattle grove","waverley","waverton","wentworth point","wentworthville","werrington","werrington county","werrington downs","west hoxton","west pennant hills","west pymble","west ryde","westleigh","westmead","whale beach","whalan","wheeler heights","wiley park","willmot","willoughby","willoughby east","windsor","winston hills","woodbine","woodcroft","woodpark","woollahra","woolloomooloo","woolooware","woronora","woronora heights","yagoona","yennora","yowie bay","cronulla","epping","zetland","hillsdale","eastgardens","eastlakes","lewisham","russell lea","milperra","condell park","birrong","belfield","flemington","liberty grove","woolwich","huntleys point","huntleys cove","boronia park","greenwich","wollstonecraft","mcmahons point","milsons point","balmoral","clifton gardens","the spit","fairlight","seaforth","clontarf","beauty point"]".split(/\s+/);
+
+      const REGIONS = ["sydney","greater sydney","sydney cbd","cbd","inner west","eastern suburbs","northern beaches","north shore","upper north shore","lower north shore","hills district","the hills","western sydney","south west sydney","south-west sydney","sutherland shire","the shire","canterbury-bankstown","inner south","st george","forest district","macarthur","hawkesbury","penrith","parramatta","blacktown","liverpool","campbelltown"];
+      const OUTSIDE = ["melbourne","brisbane","perth","adelaide","hobart","darwin","canberra","gold coast","newcastle","wollongong","geelong","cairns","townsville","toowoomba","ballarat","bendigo","launceston","albury","wagsa","sunshine coast"];
+
+      function norm(s) {
+        return (s || "").toLowerCase().replace(/nsw|\baustralia\b|\d+/g, " ").replace(/[^a-z\s'-]/g, " ").replace(/\s+/g, " ").trim();
+      }
+      function isSydney(raw) {
+        const q = norm(raw);
+        if (!q) return null;
+        if (OUTSIDE.some(x => q === x || q.endsWith(" " + x) || q.startsWith(x + " "))) return "no";
+        if (REGIONS.includes(q)) return "yes";
+        if (SUBURBS.includes(q)) return "yes";
+        if (SUBURBS.some(function (s) { return q.length >= 5 && (s === q || s.startsWith(q + " ") || s.startsWith(q)); })) return "yes";
+        return "maybe";
+      }
+
+      function loadPhoto(el) {
+        const src = el.getAttribute("data-photo");
+        if (!src) return;
+        const img = el.querySelector("img");
+        if (!img) return;
+        const probe = new Image();
+        probe.onload = function () {
+          img.src = src;
+          el.classList.add("has-photo");
+          const tag = el.querySelector("[data-hero-tag]");
+          if (tag) tag.hidden = false;
+        };
+        probe.src = src;
+      }
+      document.querySelectorAll("[data-photo]").forEach(loadPhoto);
+
+      const ba = document.getElementById("ba");
+      const baBefore = document.getElementById("ba-before");
+      const baRange = ba.querySelector("input[type=range]");
+      const baHandle = document.getElementById("ba-handle");
+      function setSplit(v) {
+        baBefore.style.width = v + "%";
+        baHandle.style.left = v + "%";
+      }
+      baRange.addEventListener("input", function () { setSplit(this.value); });
+      setSplit(baRange.value);
+      function tryBa(src, slot) {
+        const probe = new Image();
+        probe.onload = function () {
+          const img = ba.querySelector('img[data-slot="'+slot+'"]');
+          img.src = src;
+          ba.classList.add("has-photos");
+        };
+        probe.src = src;
+      }
+      tryBa("images/before-web.jpg", "before");
+      tryBa("images/after-web.jpg", "after");
+
+      const state = { step: 0, type: "", size: "", suburb: "", name: "", phone: "", email: "", notes: "" };
+      const typeBox = document.getElementById("types");
+      const sizeBox = document.getElementById("sizes");
+      TYPES.forEach(function (t) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "choice"; b.textContent = t;
+        b.addEventListener("click", function () {
+          state.type = t;
+          typeBox.querySelectorAll(".choice").forEach(x => x.classList.toggle("picked", x === b));
+        });
+        typeBox.appendChild(b);
+      });
+      SIZES.forEach(function (t) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "choice"; b.textContent = t;
+        b.addEventListener("click", function () {
+          state.size = t;
+          sizeBox.querySelectorAll(".choice").forEach(x => x.classList.toggle("picked", x === b));
+        });
+        sizeBox.appendChild(b);
+      });
+
+      const form = document.getElementById("wizard");
+      const nextBtn = document.getElementById("nextBtn");
+      const backBtn = document.getElementById("backBtn");
+      const stepsBar = form.querySelectorAll(".steps span");
+      function showStep() {
+        form.querySelectorAll(".step").forEach(function (s) {
+          s.hidden = Number(s.getAttribute("data-step")) !== state.step;
+        });
+        stepsBar.forEach(function (s, i) { s.classList.toggle("on", i <= state.step); });
+        backBtn.hidden = state.step === 0;
+        nextBtn.textContent = state.step === 3 ? "Email this enquiry" : state.step === 2 ? "Review" : "Continue";
+        if (state.step === 3) {
+          const f = form;
+          state.suburb = f.suburb.value.trim();
+          state.name = f.name.value.trim();
+          state.phone = f.phone.value.trim();
+          state.email = f.email.value.trim();
+          state.notes = f.notes.value.trim();
+          document.getElementById("summary").innerHTML =
+            "<dt>Project</dt><dd>"+esc(state.type || "—")+"</dd>"+
+            "<dt>Size</dt><dd>"+esc(state.size || "—")+"</dd>"+
+            "<dt>Suburb</dt><dd>"+esc(state.suburb || "—")+"</dd>"+
+            "<dt>Name</dt><dd>"+esc(state.name || "—")+"</dd>"+
+            "<dt>Phone</dt><dd>"+esc(state.phone || "—")+"</dd>"+
+            "<dt>Email</dt><dd>"+esc(state.email || "—")+"</dd>"+
+            "<dt>Notes</dt><dd>"+esc(state.notes || "—")+"</dd>";
+        }
+      }
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" })[c];
+        });
+      }
+      nextBtn.addEventListener("click", function () {
+        if (state.step === 0 && !state.type) { nextBtn.textContent = "Please pick a project type"; return; }
+        if (state.step === 1 && !state.size) { nextBtn.textContent = "Please pick a size"; return; }
+        if (state.step === 2 && !form.suburb.value.trim()) { form.suburb.focus(); return; }
+        if (state.step === 3) {
+          const subject = "Quote enquiry" + (state.suburb ? " from " + state.suburb : "") + " — " + state.type;
+          const body = [
+            "Hello Multi Build,",
+            "",
+            "I would like a quote for the following project.",
+            "",
+            "Project type: " + state.type,
+            "Rough size: " + state.size,
+            "Suburb: " + state.suburb,
+            "Name: " + (state.name || "(not provided)"),
+            "Phone: " + (state.phone || "(not provided)"),
+            "Email: " + (state.email || "(not provided)"),
+            "Notes: " + (state.notes || "(none)"),
+            "",
+            "Please get back to me with a quote.",
+            "",
+            "Sent from the Multi Build promotional page."
+          ].join("\r\n");
+          location.href = "mailto:sales@multibuildconstructions.com.au?subject=" +
+            encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+          return;
+        }
+        state.step += 1;
+        showStep();
+      });
+      backBtn.addEventListener("click", function () {
+        state.step = Math.max(0, state.step - 1);
+        showStep();
+      });
+      showStep();
+
+      document.getElementById("coverForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const q = document.getElementById("suburbIn").value;
+        const out = document.getElementById("coverOut");
+        const pretty = (q || "").trim() || "that suburb";
+        const r = isSydney(q);
+        out.className = "result show " + (r === "yes" ? "yes" : r === "no" ? "no" : "maybe");
+        if (r === "yes") {
+          out.textContent = "Yes — Multi Build works Sydney-wide, including " + pretty + ".";
+        } else if (r === "no") {
+          out.textContent = pretty + " looks like it is outside Sydney. Multi Build works Sydney-wide — get in touch if you have a Sydney project.";
+        } else {
+          out.textContent = "We work Sydney-wide. If " + pretty + " is in Greater Sydney, send an enquiry and we’ll confirm.";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
